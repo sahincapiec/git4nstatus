@@ -1,6 +1,6 @@
 import GistService from "../../src/services/gist.service";
 import MongoDB from "../../src/interfaces/database/mongodb/mongodb";
-import Octonode from "../../src/interfaces/github/octonode";
+import GitHubApi from "../../src/interfaces/github/github-api";
 import GistRepository from "../../src/services/gist-repository";
 import Sanitizer from "../../src/interfaces/sanitizer/sanitizer";
 import IGithubGist from "../../src/entities/github-gist.interface";
@@ -17,7 +17,7 @@ let newerGist2: IGithubGist;
 let newerGist3: IGithubGist;
 
 beforeEach(() => {
-    const github = new Octonode();
+    const github = new GitHubApi();
     const db = new MongoDB("", "");
     const repository = new GistRepository(db);
     const sanitizer = new Sanitizer();
