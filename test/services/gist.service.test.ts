@@ -1,5 +1,5 @@
 import GistService from "../../src/services/gist.service";
-import MongoDB from "../../src/interfaces/database/mongodb/mongodb";
+import createDatabaseStub from "../stubs/database-stub";
 import GitHubApi from "../../src/interfaces/github/github-api";
 import GistRepository from "../../src/services/gist-repository";
 import Sanitizer from "../../src/interfaces/sanitizer/sanitizer";
@@ -18,7 +18,7 @@ let newerGist3: IGithubGist;
 
 beforeEach(() => {
     const github = new GitHubApi();
-    const db = new MongoDB("", "");
+    const db = createDatabaseStub();
     const repository = new GistRepository(db);
     const sanitizer = new Sanitizer();
     userLogin = 'myLogin';
@@ -50,13 +50,13 @@ afterEach(() => {
 test("Should get 3 most recent gist", async () => {
     await gistService.getGists(user);
 
-    expect(spyGithubGetGists).toBeCalledWith(userLogin);
+    expect(spyGithubGetGists).toHaveBeenCalledWith(userLogin);
 });
 
 test("Should save 3 most recent gists", async () => {
     await gistService.getGists(user);
 
-    expect(spyGithubGetGists).toBeCalledWith(userLogin);
+    expect(spyGithubGetGists).toHaveBeenCalledWith(userLogin);
 });
 
 test("Should return 3 most recent gists", async () => {

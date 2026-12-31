@@ -1,14 +1,14 @@
 import GistRepository from "../../src/services/gist-repository";
-import MongoDB from "../../src/interfaces/database/mongodb/mongodb";
+import createDatabaseStub from "../stubs/database-stub";
 
 test("Should have 'gists' as collection", async () => {
-    const db = new MongoDB("", "");
+    const db = createDatabaseStub();
     const gistRepository = new GistRepository(db);
     expect(gistRepository.COLLECTION).toBe('gists');
 });
 
 test("Should filter existing gists", async () => {
-    const db = new MongoDB("", "");
+    const db = createDatabaseStub();
     const user = { login: "myLogin" };
     const createAt = `${new Date(1608796742099)}`;
     const existingGist = { id: "0", created_at: createAt };
@@ -24,13 +24,13 @@ test("Should filter existing gists", async () => {
     spySave.mockReturnValue(new Promise(resolve => resolve(null)));
 
     expect(await gistRepository.save(user, gists)).toBe(undefined);
-    expect(spyFind).toBeCalledWith(collection, filter);
+    expect(spyFind).toHaveBeenCalledWith(collection, filter);
     spyFind.mockRestore();
     spySave.mockRestore();
 });
 
 test("Should save non existing gists", async () => {
-    const db = new MongoDB("", "");
+    const db = createDatabaseStub();
     const user = { login: "myLogin" };
     const createAt = `${new Date(1608796742099)}`;
     const existingGist = { id: "0", created_at: createAt };
@@ -46,7 +46,7 @@ test("Should save non existing gists", async () => {
     spySave.mockReturnValue(new Promise(resolve => resolve(null)));
 
     expect(await gistRepository.save(user, gists)).toBe(undefined);
-    expect(spySave).toBeCalledWith(collection, gistsToBeSaved);
+    expect(spySave).toHaveBeenCalledWith(collection, gistsToBeSaved);
     spyFind.mockRestore();
     spySave.mockRestore();
 });
