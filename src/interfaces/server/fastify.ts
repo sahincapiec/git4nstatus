@@ -46,7 +46,7 @@ export default class Fastify implements IServer {
 
     start = async () => {
         try {
-            await this.server.listen(`${process.env.PORT}`);
+            await this.server.listen({ port: Number(process.env.PORT) });
             const address = this.server.server.address();
             const port = typeof address === 'string' ? address : address?.port;
             this.server.log.info(`server listening on ${port}`)
