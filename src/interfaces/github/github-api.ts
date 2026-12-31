@@ -21,7 +21,7 @@ export default class GitHubApi implements IGitHub {
         if (!response.ok) {
             throw new Error(`GitHub API request failed: ${response.status} ${response.statusText}`);
         }
-        return response.json();
+        return response.json() as Promise<IGithubEvent[]>;
     }
 
     getEvents = (login: string) => this.get(`/users/${login}/events`);

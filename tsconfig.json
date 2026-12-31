@@ -5,6 +5,10 @@
         "lib": [
             "es2020"
         ],
+        "types": [
+            "node",
+            "jest"
+        ],
         "module": "commonjs",
         "target": "es2020",
         "strict": true,
@@ -19,7 +23,9 @@
         "noUnusedLocals": true,
         "noUnusedParameters": true,
         "noFallthroughCasesInSwitch": true,
-        "baseUrl": "./",
+        "paths": {
+            "src/*": ["./src/*"]
+        },
         "removeComments": true
     },
     "include": [
