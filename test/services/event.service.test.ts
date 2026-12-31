@@ -1,6 +1,6 @@
 import EventService from "../../src/services/event.service";
 import MongoDB from "../../src/interfaces/database/mongodb/mongodb";
-import Octonode from "../../src/interfaces/github/octonode";
+import GitHubApi from "../../src/interfaces/github/github-api";
 import EventRepository from "../../src/services/event-repository";
 import Sanitizer from "../../src/interfaces/sanitizer/sanitizer";
 import IGithubEvent from "../../src/entities/github-event.interface";
@@ -19,7 +19,7 @@ let newerEvent4: IGithubEvent;
 let newerEvent5: IGithubEvent;
 
 beforeEach(() => {
-    const github = new Octonode();
+    const github = new GitHubApi();
     const db = new MongoDB("", "");
     const repository = new EventRepository(db);
     const sanitizer = new Sanitizer();

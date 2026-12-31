@@ -19,7 +19,7 @@ export default class MongoDB implements IDatabase {
 
     close = () => new Promise<void>((resolve) => {
         if (this.dbConnection) {
-            return this.dbConnection.close(true);
+            return this.dbConnection.close().then(() => resolve());
         }
         resolve();
     });
@@ -35,7 +35,7 @@ export default class MongoDB implements IDatabase {
     });
 
     private connect = async (url: string) => {
-        this.dbConnection = await MongoClient.connect(url, { useUnifiedTopology: true, useNewUrlParser: true });
+        this.dbConnection = await MongoClient.connect(url);
     }
 
 }

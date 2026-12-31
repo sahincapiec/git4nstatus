@@ -2,7 +2,7 @@ import IDatabase from "src/interfaces/database/database.interface";
 import IGithubUser from "../entities/github-user.interface";
 import MongoDB from "../interfaces/database/mongodb/mongodb";
 import IGitHub from "../interfaces/github/github.interface";
-import Octonode from "../interfaces/github/octonode";
+import GitHubApi from "../interfaces/github/github-api";
 import Sanitizer from "../interfaces/sanitizer/sanitizer";
 import ISanitizer from "../interfaces/sanitizer/sanitizer.interface";
 import EventRepository from "./event-repository";
@@ -21,7 +21,7 @@ export default class StatsService {
     private gistService: GistService;
 
     constructor() {
-        this.githubClient = new Octonode();
+        this.githubClient = new GitHubApi();
         this.db = new MongoDB(`${process.env.DATABASE_URI}:${process.env.DATABASE_PORT}/`, `${process.env.DATABASE_NAME}`);
         this.eventRepository = new EventRepository(this.db);
         this.gistRepository = new GistRepository(this.db);
