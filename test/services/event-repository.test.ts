@@ -1,14 +1,14 @@
 import EventRepository from "../../src/services/event-repository";
-import MongoDB from "../../src/interfaces/database/mongodb/mongodb";
+import createDatabaseStub from "../stubs/database-stub";
 
 test("Should have 'events' as collection", async () => {
-    const db = new MongoDB("", "");
+    const db = createDatabaseStub();
     const eventRepository = new EventRepository(db);
     expect(eventRepository.COLLECTION).toBe('events');
 });
 
 test("Should filter existing events", async () => {
-    const db = new MongoDB("", "");
+    const db = createDatabaseStub();
     const user = { login: "myLogin" };
     const createAt = `${new Date(1608796742099)}`;
     const existingEvent = { id: "0", created_at: createAt };
@@ -24,13 +24,13 @@ test("Should filter existing events", async () => {
     spySave.mockReturnValue(new Promise(resolve => resolve(null)));
 
     expect(await eventRepository.save(user, events)).toBe(undefined);
-    expect(spyFind).toBeCalledWith(collection, filter);
+    expect(spyFind).toHaveBeenCalledWith(collection, filter);
     spyFind.mockRestore();
     spySave.mockRestore();
 });
 
 test("Should save non existing events", async () => {
-    const db = new MongoDB("", "");
+    const db = createDatabaseStub();
     const user = { login: "myLogin" };
     const createAt = `${new Date(1608796742099)}`;
     const existingEvent = { id: "0", created_at: createAt };
@@ -46,7 +46,7 @@ test("Should save non existing events", async () => {
     spySave.mockReturnValue(new Promise(resolve => resolve(null)));
 
     expect(await eventRepository.save(user, events)).toBe(undefined);
-    expect(spySave).toBeCalledWith(collection, eventsToBeSaved);
+    expect(spySave).toHaveBeenCalledWith(collection, eventsToBeSaved);
     spyFind.mockRestore();
     spySave.mockRestore();
 });
